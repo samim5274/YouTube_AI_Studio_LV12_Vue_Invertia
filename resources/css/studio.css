@@ -1,0 +1,101 @@
+@import 'tailwindcss';
+@source '../js/**/*.{vue,ts}';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+    --font-sans: ui-sans-serif, system-ui, 'Segoe UI', 'Noto Sans', 'Noto Sans Bengali', sans-serif;
+    --color-ground: var(--ground);
+    --color-surface: var(--surface);
+    --color-sunken: var(--sunken);
+    --color-line: var(--line);
+    --color-ink: var(--ink);
+    --color-muted: var(--muted);
+    --color-accent: var(--accent);
+    --color-on-accent: var(--on-accent);
+    --color-ok: var(--ok);
+    --color-warn: var(--warn);
+    --color-bad: var(--bad);
+}
+
+:root {
+    --ground: #f4f6f6;
+    --surface: #ffffff;
+    --sunken: #e9eded;
+    --line: #d5dcdc;
+    --ink: #142022;
+    --muted: #536265;
+    --accent: #0b6b6b;
+    --on-accent: #ffffff;
+    --ok: #1d6f42;
+    --warn: #8a5300;
+    --bad: #b3261e;
+    color-scheme: light;
+}
+
+.dark {
+    --ground: #0f1617;
+    --surface: #172021;
+    --sunken: #222d2f;
+    --line: #314042;
+    --ink: #e6eeee;
+    --muted: #9db0b2;
+    --accent: #58c4bb;
+    --on-accent: #06201e;
+    --ok: #6fd097;
+    --warn: #eab464;
+    --bad: #ff9a90;
+    color-scheme: dark;
+}
+
+@layer base {
+    body {
+        @apply bg-ground text-ink font-sans text-sm leading-relaxed antialiased;
+    }
+    h1, h2, h3 {
+        @apply font-semibold text-balance;
+    }
+    :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+    dialog::backdrop {
+        background: rgb(0 0 0 / 0.5);
+    }
+}
+
+@layer components {
+    .panel {
+        @apply rounded-lg border border-line bg-surface;
+    }
+    .control {
+        @apply block min-h-10 w-full rounded-md border border-line bg-surface px-3 py-2 text-ink placeholder:text-muted disabled:opacity-60;
+    }
+    .control[aria-invalid='true'] {
+        @apply border-bad;
+    }
+    .link {
+        @apply font-medium text-accent underline underline-offset-2;
+    }
+    .data-table {
+        @apply w-full text-left;
+    }
+    .data-table th {
+        @apply border-b border-line px-4 py-2 font-medium whitespace-nowrap text-muted;
+    }
+    .data-table td {
+        @apply border-b border-line px-4 py-3 align-top;
+    }
+    .data-table tr:last-child td {
+        @apply border-b-0;
+    }
+    .num {
+        @apply text-right tabular-nums;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
